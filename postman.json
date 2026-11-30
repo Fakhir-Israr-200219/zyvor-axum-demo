@@ -1,0 +1,256 @@
+{
+	"info": {
+		"name": "Zyvor Axum Demo (v2)",
+		"description": "Fresh E2E test collection for Zyvor ORM + Axum",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "post_id",
+			"value": "1",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "00 - SEED (Run First)",
+			"item": [
+				{
+					"name": "Seed Data",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{base_url}}/seed"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const res = pm.response.json();",
+									"console.log('Seed response:', res);",
+									"if (res.user_id) {",
+									"    pm.collectionVariables.set('user_id', res.user_id);",
+									"    console.log('✅ user_id set to:', res.user_id);",
+									"}"
+								]
+							}
+						}
+					],
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "01 - USER CRUD",
+			"item": [
+				{
+					"name": "List All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{base_url}}/users"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{base_url}}/users/{{user_id}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Fakhir Israr\",\n    \"email\": \"fakhir_{{$timestamp}}@zyvor.dev\",\n    \"age\": 25,\n    \"bio\": \"Zyvor ORM Creator\"\n}"
+						},
+						"url": "{{base_url}}/users"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const res = pm.response.json();",
+									"if (res.id) {",
+									"    pm.collectionVariables.set('user_id', res.id);",
+									"    console.log('✅ New user_id set to:', res.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"response": []
+				},
+				{
+					"name": "Update User (Partial)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Fakhir Updated\",\n    \"bio\": \"Senior Rust Developer\"\n}"
+						},
+						"url": "{{base_url}}/users/{{user_id}}"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "02 - POST CRUD",
+			"item": [
+				{
+					"name": "List All Posts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{base_url}}/posts"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Post",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Zyvor v0.1 Released\",\n    \"content\": \"Schema-driven ORM for Rust is now live!\",\n    \"published\": true,\n    \"view_count\": 0,\n    \"user_id\": {{user_id}}\n}"
+						},
+						"url": "{{base_url}}/posts"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const res = pm.response.json();",
+									"if (res.id) {",
+									"    pm.collectionVariables.set('post_id', res.id);",
+									"    console.log('✅ post_id set to:', res.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "03 - EAGER LOADING",
+			"item": [
+				{
+					"name": "Users with Posts (1:N)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{base_url}}/users/with-posts"
+					},
+					"response": []
+				},
+				{
+					"name": "Users with Profile (1:1)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{base_url}}/users/with-profile"
+					},
+					"response": []
+				},
+				{
+					"name": "Posts with User (N:1)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{base_url}}/posts/with-user"
+					},
+					"response": []
+				},
+				{
+					"name": "Tags with Posts (M:M)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{base_url}}/tags/with-posts"
+					},
+					"response": []
+				},
+				{
+					"name": "Users with Nested (User→Posts→Comments)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{base_url}}/users/with-nested"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "04 - ERROR HANDLING",
+			"item": [
+				{
+					"name": "GET Non-existent User (404)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{base_url}}/users/99999"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Duplicate Email (409)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Duplicate\",\n    \"email\": \"fakhir_1720000000@zyvor.dev\",\n    \"age\": 30,\n    \"bio\": \"Should fail\"\n}"
+						},
+						"url": "{{base_url}}/users"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

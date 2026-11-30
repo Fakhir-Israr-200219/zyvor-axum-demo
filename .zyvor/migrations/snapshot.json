@@ -1,0 +1,554 @@
+{
+  "models": [
+    {
+      "name": "User",
+      "fields": [
+        {
+          "name": "id",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            "Id",
+            {
+              "Default": "AutoIncrement"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "field_type": "String",
+          "nullable": false,
+          "is_array": false,
+          "attributes": []
+        },
+        {
+          "name": "email",
+          "field_type": "String",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            "Unique"
+          ]
+        },
+        {
+          "name": "age",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": []
+        },
+        {
+          "name": "bio",
+          "field_type": "String",
+          "nullable": true,
+          "is_array": false,
+          "attributes": [
+            {
+              "Map": "user_bio"
+            }
+          ]
+        },
+        {
+          "name": "createdAt",
+          "field_type": "DateTime",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Default": "Now"
+            },
+            {
+              "Map": "created_at"
+            }
+          ]
+        },
+        {
+          "name": "profile",
+          "field_type": {
+            "Model": "UserProfile"
+          },
+          "nullable": true,
+          "is_array": false,
+          "attributes": []
+        },
+        {
+          "name": "posts",
+          "field_type": {
+            "Model": "Post"
+          },
+          "nullable": false,
+          "is_array": true,
+          "attributes": []
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "name": "UserProfile",
+      "fields": [
+        {
+          "name": "id",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            "Id",
+            {
+              "Default": "AutoIncrement"
+            }
+          ]
+        },
+        {
+          "name": "avatar",
+          "field_type": "String",
+          "nullable": true,
+          "is_array": false,
+          "attributes": []
+        },
+        {
+          "name": "website",
+          "field_type": "String",
+          "nullable": true,
+          "is_array": false,
+          "attributes": []
+        },
+        {
+          "name": "userId",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            "Unique"
+          ]
+        },
+        {
+          "name": "user",
+          "field_type": {
+            "Model": "User"
+          },
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Relation": {
+                "name": null,
+                "fields": [
+                  "userId"
+                ],
+                "references": [
+                  "id"
+                ],
+                "through": null,
+                "pivot_from": null,
+                "pivot_to": null,
+                "on_delete": "Cascade"
+              }
+            }
+          ]
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "name": "Post",
+      "fields": [
+        {
+          "name": "id",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            "Id",
+            {
+              "Default": "AutoIncrement"
+            }
+          ]
+        },
+        {
+          "name": "title",
+          "field_type": "String",
+          "nullable": false,
+          "is_array": false,
+          "attributes": []
+        },
+        {
+          "name": "content",
+          "field_type": "String",
+          "nullable": true,
+          "is_array": false,
+          "attributes": []
+        },
+        {
+          "name": "published",
+          "field_type": "Boolean",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Default": {
+                "Boolean": false
+              }
+            }
+          ]
+        },
+        {
+          "name": "viewCount",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Default": {
+                "Integer": 0
+              }
+            },
+            {
+              "Map": "view_count"
+            }
+          ]
+        },
+        {
+          "name": "userId",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Map": "user_id"
+            }
+          ]
+        },
+        {
+          "name": "createdAt",
+          "field_type": "DateTime",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Default": "Now"
+            },
+            {
+              "Map": "created_at"
+            }
+          ]
+        },
+        {
+          "name": "user",
+          "field_type": {
+            "Model": "User"
+          },
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Relation": {
+                "name": null,
+                "fields": [
+                  "userId"
+                ],
+                "references": [
+                  "id"
+                ],
+                "through": null,
+                "pivot_from": null,
+                "pivot_to": null,
+                "on_delete": "Cascade"
+              }
+            }
+          ]
+        },
+        {
+          "name": "comments",
+          "field_type": {
+            "Model": "Comment"
+          },
+          "nullable": false,
+          "is_array": true,
+          "attributes": []
+        },
+        {
+          "name": "tags",
+          "field_type": {
+            "Model": "Tag"
+          },
+          "nullable": false,
+          "is_array": true,
+          "attributes": [
+            {
+              "Relation": {
+                "name": null,
+                "fields": [],
+                "references": [],
+                "through": "post_tags",
+                "pivot_from": "post_id",
+                "pivot_to": "tag_id",
+                "on_delete": null
+              }
+            }
+          ]
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "name": "Comment",
+      "fields": [
+        {
+          "name": "id",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            "Id",
+            {
+              "Default": "AutoIncrement"
+            }
+          ]
+        },
+        {
+          "name": "body",
+          "field_type": "String",
+          "nullable": false,
+          "is_array": false,
+          "attributes": []
+        },
+        {
+          "name": "postId",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Map": "post_id"
+            }
+          ]
+        },
+        {
+          "name": "authorId",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Map": "author_id"
+            }
+          ]
+        },
+        {
+          "name": "createdAt",
+          "field_type": "DateTime",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Default": "Now"
+            },
+            {
+              "Map": "created_at"
+            }
+          ]
+        },
+        {
+          "name": "post",
+          "field_type": {
+            "Model": "Post"
+          },
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Relation": {
+                "name": null,
+                "fields": [
+                  "postId"
+                ],
+                "references": [
+                  "id"
+                ],
+                "through": null,
+                "pivot_from": null,
+                "pivot_to": null,
+                "on_delete": "Cascade"
+              }
+            }
+          ]
+        },
+        {
+          "name": "author",
+          "field_type": {
+            "Model": "User"
+          },
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Relation": {
+                "name": null,
+                "fields": [
+                  "authorId"
+                ],
+                "references": [
+                  "id"
+                ],
+                "through": null,
+                "pivot_from": null,
+                "pivot_to": null,
+                "on_delete": "Cascade"
+              }
+            }
+          ]
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "name": "Tag",
+      "fields": [
+        {
+          "name": "id",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            "Id",
+            {
+              "Default": "AutoIncrement"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "field_type": "String",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            "Unique"
+          ]
+        },
+        {
+          "name": "posts",
+          "field_type": {
+            "Model": "Post"
+          },
+          "nullable": false,
+          "is_array": true,
+          "attributes": [
+            {
+              "Relation": {
+                "name": null,
+                "fields": [],
+                "references": [],
+                "through": "post_tags",
+                "pivot_from": "tag_id",
+                "pivot_to": "post_id",
+                "on_delete": null
+              }
+            }
+          ]
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "name": "PostTag",
+      "fields": [
+        {
+          "name": "id",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            "Id",
+            {
+              "Default": "AutoIncrement"
+            }
+          ]
+        },
+        {
+          "name": "postId",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Map": "post_id"
+            }
+          ]
+        },
+        {
+          "name": "tagId",
+          "field_type": "Int",
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Map": "tag_id"
+            }
+          ]
+        },
+        {
+          "name": "post",
+          "field_type": {
+            "Model": "Post"
+          },
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Relation": {
+                "name": null,
+                "fields": [
+                  "postId"
+                ],
+                "references": [
+                  "id"
+                ],
+                "through": null,
+                "pivot_from": null,
+                "pivot_to": null,
+                "on_delete": "Cascade"
+              }
+            }
+          ]
+        },
+        {
+          "name": "tag",
+          "field_type": {
+            "Model": "Tag"
+          },
+          "nullable": false,
+          "is_array": false,
+          "attributes": [
+            {
+              "Relation": {
+                "name": null,
+                "fields": [
+                  "tagId"
+                ],
+                "references": [
+                  "id"
+                ],
+                "through": null,
+                "pivot_from": null,
+                "pivot_to": null,
+                "on_delete": "Cascade"
+              }
+            }
+          ]
+        }
+      ],
+      "attributes": [
+        {
+          "Unique": [
+            "postId",
+            "tagId"
+          ]
+        },
+        {
+          "Map": "post_tags"
+        }
+      ]
+    }
+  ]
+}
