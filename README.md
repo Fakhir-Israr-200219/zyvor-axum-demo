@@ -1,5 +1,3 @@
----
-
 # Zyvor ORM — Axum E2E Demo
 
 A complete end-to-end example showing **Zyvor ORM** integration with **Axum** and **PostgreSQL**. This demo covers CRUD operations, all four relation types, nested eager loading, and error handling.
@@ -49,31 +47,29 @@ A complete end-to-end example showing **Zyvor ORM** integration with **Axum** an
 
 ## 3. Setup
 
-### Step 1 — Database
-
-```sql
-CREATE DATABASE zyvor_demo;
-```
-
-Create tables matching your `schema.zyvor`. Example for `users`, `posts`, `comments`, `tags`, `post_tags`, `user_profiles`.
-
-### Step 2 — Environment
+### Step 1 — Configure
 
 Create `.zyvor/.env`:
 
 ```env
-DATABASE_URL=postgres://user:password@localhost:5432/zyvor_demo
+DATABASE_URL=postgres://postgres:yourpassword@localhost/zyvor_demo
 ```
 
-### Step 3 — Generate entities
+You don't need to create the database manually. The next step will create it automatically if it doesn't exist.
+
+### Step 2 — Generate
 
 ```bash
 zyvor dev
 ```
 
-This produces modular entities in `.zyvor/generated/`.
+### Step 3 — Apply (auto-creates the database)
 
-### Step 4 — Run the server
+```bash
+zyvor migrate --apply
+```
+
+### Step 4 — Run
 
 ```bash
 cargo run
@@ -535,5 +531,3 @@ These are **not bugs** — they reflect lazy-loaded relations and actual data st
 ## License
 
 MIT
-
----
