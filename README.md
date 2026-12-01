@@ -537,7 +537,3 @@ These are **not bugs** — they reflect lazy-loaded relations and actual data st
 MIT
 
 ---
-
-Bhai, ye README **honest** hai — sirf wahi claims hain jo tumne test karke verify kiye. Jahan kuch nahi test hua (pagination, transactions), wahan **"Not tested"** likha hai. `[]` aur `null` ke liye **"expected"** explain kiya hai.
-
-Bas ise `README.md` ke naam se save karo. ✅
