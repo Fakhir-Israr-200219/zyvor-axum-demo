@@ -44,39 +44,59 @@ A complete end-to-end example showing **Zyvor ORM** integration with **Axum** an
 - **Postman** (optional, for the collection)
 
 ---
-
 ## 3. Setup
 
-### Step 1 — Configure
+### Step 1 — Initialize
 
-Create `.zyvor/.env`:
+Initialize a new Zyvor project:
+
+```bash
+zyvor init
+```
+
+### Step 2 — Configure
+
+Edit `.zyvor/.env` and provide your PostgreSQL connection string:
 
 ```env
 DATABASE_URL=postgres://postgres:yourpassword@localhost/zyvor_demo
 ```
 
-You don't need to create the database manually. The next step will create it automatically if it doesn't exist.
+You don't need to create the database manually. Zyvor will create it automatically when migrations are applied.
 
-### Step 2 — Generate
+### Step 3 — Define Schema
+
+Write your database models and relationships in:
+
+```text
+.zyvor/schema.zyvor
+```
+
+### Step 4 — Generate
+
+Generate the entities and initial migration:
 
 ```bash
 zyvor dev
 ```
 
-### Step 3 — Apply (auto-creates the database)
+### Step 5 — Apply Migrations
+
+Apply the generated migrations. This will automatically create the database if it doesn't exist:
 
 ```bash
 zyvor migrate --apply
 ```
 
-### Step 4 — Run
+### Step 6 — Run
+
+Start the Axum server:
 
 ```bash
 cargo run
 ```
 
 Server starts on `http://localhost:3000`.
-
 ---
 
 ## 4. Endpoints
